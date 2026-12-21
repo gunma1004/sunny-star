@@ -4,9 +4,19 @@
     "sidoName": "서울",
     "sigungu": "gangnam",
     "name": "강남",
-    "title": "강남 마사지·홈테라피 안내 | Sunny Star",
-    "subAreas": ["역삼동", "논현동", "삼성동", "선릉역", "신논현역"],
-    "shopOrder": ["today-night-therapy", "queens-home-therapy", "juju-therapy"],
+    "title": "강남 마사지·홈테라피 안내",
+    "subAreas": [
+      "역삼동",
+      "논현동",
+      "삼성동",
+      "선릉역",
+      "신논현역"
+    ],
+    "shopOrder": [
+      "today-night-therapy",
+      "queens-home-therapy",
+      "juju-therapy"
+    ],
     "feature": "비즈니스 밀집 지역으로 퇴근 후 및 심야 시간대 집중 피로 회복에 적합한 코스를 안내합니다.",
     "intro": "테헤란로와 역삼·선릉 일대는 야근과 잦은 미팅으로 목·어깨 결림이 많은 직장인 수요가 높습니다. 늦은 저녁이나 심야에도 오피스텔·주거지·호텔 등에서 이동 부담 없이 이용할 수 있도록 60분 집중 코스부터 120분 전신 관리까지 한눈에 비교했습니다.",
     "recommendedCourse": "VIP 스페셜코스 (90분·120분)",
@@ -31,9 +41,20 @@
     "sidoName": "서울",
     "sigungu": "gangseo",
     "name": "강서",
-    "title": "강서 마사지·홈테라피 안내 | Sunny Star",
-    "subAreas": ["마곡", "발산", "화곡", "등촌", "방화", "염창"],
-    "shopOrder": ["queens-home-therapy", "today-night-therapy", "juju-therapy"],
+    "title": "강서 마사지·홈테라피 안내",
+    "subAreas": [
+      "마곡",
+      "발산",
+      "화곡",
+      "등촌",
+      "방화",
+      "염창"
+    ],
+    "shopOrder": [
+      "queens-home-therapy",
+      "today-night-therapy",
+      "juju-therapy"
+    ],
     "feature": "마곡 오피스·주거지구와 김포공항 생활권 중심으로 편안한 방문 케어 정보를 제공합니다.",
     "intro": "마곡지구 오피스텔과 발산·화곡·등촌 주거지가 밀집한 강서구는 출퇴근 피로와 공항 이동 후 휴식을 찾는 문의가 꾸준합니다. 건식 힐링부터 부드러운 아로마·스웨디시까지 원하는 압과 시간에 맞춰 제휴 3개 업체를 비교해 보세요.",
     "recommendedCourse": "아로마 힐링 코스 (90분)",
@@ -58,9 +79,19 @@
     "sidoName": "경기",
     "sigungu": "suwon",
     "name": "수원",
-    "title": "수원 마사지·홈테라피 안내 | Sunny Star",
-    "subAreas": ["인계동", "매탄동", "영통", "호매실", "수원역"],
-    "shopOrder": ["juju-therapy", "today-night-therapy", "queens-home-therapy"],
+    "title": "수원 마사지·홈테라피 안내",
+    "subAreas": [
+      "인계동",
+      "매탄동",
+      "영통",
+      "호매실",
+      "수원역"
+    ],
+    "shopOrder": [
+      "juju-therapy",
+      "today-night-therapy",
+      "queens-home-therapy"
+    ],
     "feature": "수원 중심 상권과 주거 단지를 폭넓게 커버하는 제휴 테라피 코스 비교 정보를 담았습니다.",
     "intro": "인계동 중심 상권부터 매탄·영통 주거지, 호매실 신도시, 수원역 인근까지 생활권이 넓은 수원은 시간대와 위치에 맞춘 빠른 상담이 중요합니다. 60분 기본 코스부터 150분 프리미엄 코스까지 요금표를 한곳에서 비교할 수 있습니다.",
     "recommendedCourse": "VIP 감성힐링코스 (90분·120분)",
@@ -85,9 +116,19 @@
     "sidoName": "경기",
     "sigungu": "pyeongtaek",
     "name": "평택",
-    "title": "평택 마사지·홈테라피 안내 | Sunny Star",
-    "subAreas": ["고덕", "비전동", "송탄", "지제역", "안중"],
-    "shopOrder": ["today-night-therapy", "juju-therapy", "queens-home-therapy"],
+    "title": "평택 마사지·홈테라피 안내",
+    "subAreas": [
+      "고덕",
+      "비전동",
+      "송탄",
+      "지제역",
+      "안중"
+    ],
+    "shopOrder": [
+      "today-night-therapy",
+      "juju-therapy",
+      "queens-home-therapy"
+    ],
     "feature": "고덕신도시와 산업단지 인근 직장인을 위한 전신 아로마·건식·장시간 힐링 코스를 안내합니다.",
     "intro": "고덕국제신도시, 송탄, 지제역, 비전동 등 산업단지와 신도시가 공존하는 평택은 교대근무와 현장 업무로 허리·어깨·하체 피로가 누적되기 쉬운 지역입니다. 충분한 시간 동안 뭉친 근육을 풀 수 있는 90분~150분 코스를 중심으로 정리했습니다.",
     "recommendedCourse": "VIP 프리미엄 코스 (150분)",
@@ -112,9 +153,19 @@
     "sidoName": "경기",
     "sigungu": "gimpo",
     "name": "김포",
-    "title": "김포 마사지·홈테라피 안내 | Sunny Star",
-    "subAreas": ["구래동", "장기동", "풍무동", "사우동", "운양동"],
-    "shopOrder": ["queens-home-therapy", "juju-therapy", "today-night-therapy"],
+    "title": "김포 마사지·홈테라피 안내",
+    "subAreas": [
+      "구래동",
+      "장기동",
+      "풍무동",
+      "사우동",
+      "운양동"
+    ],
+    "shopOrder": [
+      "queens-home-therapy",
+      "juju-therapy",
+      "today-night-therapy"
+    ],
     "feature": "한강신도시 아파트·오피스텔 생활권에서 조용하고 여유롭게 이용 가능한 코스를 정리했습니다.",
     "intro": "구래·장기·운양·풍무·사우 등 한강신도시와 원도심이 이어진 김포는 자차·골드라인 출퇴근 후 집에서 조용히 휴식을 취하려는 수요가 중심입니다. 부드러운 아로마 힐링부터 스웨디시·한국 관리사 코스까지 투명하게 비교할 수 있습니다.",
     "recommendedCourse": "전신아로마 / 아로마 힐링 코스 (90분)",
@@ -139,9 +190,19 @@
     "sidoName": "경기",
     "sigungu": "goyang",
     "name": "고양",
-    "title": "고양·일산 마사지·홈테라피 안내 | Sunny Star",
-    "subAreas": ["백석", "정발산", "주엽", "화정", "삼송"],
-    "shopOrder": ["juju-therapy", "queens-home-therapy", "today-night-therapy"],
+    "title": "고양·일산 마사지·홈테라피 안내",
+    "subAreas": [
+      "백석",
+      "정발산",
+      "주엽",
+      "화정",
+      "삼송"
+    ],
+    "shopOrder": [
+      "juju-therapy",
+      "queens-home-therapy",
+      "today-night-therapy"
+    ],
     "feature": "일산신도시와 덕양구 전역을 아우르는 맞춤형 힐링·스웨디시 테라피 정보를 제공합니다.",
     "intro": "일산의 백석·정발산·주엽부터 덕양구의 화정·삼송까지 넓은 주거 벨트를 형성한 고양시는 퇴근 후 또는 주말에 여유롭게 즐기는 홈테라피 문의가 많습니다. 개인 컨디션에 따라 타이·전신아로마·한국인 스웨디시 중 알맞은 코스를 선택해 보세요.",
     "recommendedCourse": "힐링스웨디시 코스 (90분)",
@@ -166,9 +227,19 @@
     "sidoName": "경기",
     "sigungu": "ansan",
     "name": "안산",
-    "title": "안산 마사지·홈테라피 안내 | Sunny Star",
-    "subAreas": ["고잔동", "중앙역", "상록수", "초지동", "선부동"],
-    "shopOrder": ["today-night-therapy", "queens-home-therapy", "juju-therapy"],
+    "title": "안산 마사지·홈테라피 안내",
+    "subAreas": [
+      "고잔동",
+      "중앙역",
+      "상록수",
+      "초지동",
+      "선부동"
+    ],
+    "shopOrder": [
+      "today-night-therapy",
+      "queens-home-therapy",
+      "juju-therapy"
+    ],
     "feature": "안산 핵심 역세권과 주거 지역 중심으로 투명한 코스별 요금표를 한눈에 비교할 수 있습니다.",
     "intro": "중앙역·고잔동 중심 상권과 상록수·초지·선부동 주거지가 연결된 안산은 가성비 좋은 기본 코스부터 VIP 집중 케어까지 폭넓게 선택할 수 있습니다. 복잡한 회원가입 없이 공개된 요금표를 확인하고 제휴 번호로 바로 문의하세요.",
     "recommendedCourse": "타이코스 / 건식 힐링 코스 (90분·120분)",
@@ -193,9 +264,20 @@
     "sidoName": "인천",
     "sigungu": "all",
     "name": "인천",
-    "title": "인천 마사지·홈테라피 안내 | Sunny Star",
-    "subAreas": ["구월동", "송도", "부평", "청라", "주안", "연수"],
-    "shopOrder": ["queens-home-therapy", "today-night-therapy", "juju-therapy"],
+    "title": "인천 마사지·홈테라피 안내",
+    "subAreas": [
+      "구월동",
+      "송도",
+      "부평",
+      "청라",
+      "주안",
+      "연수"
+    ],
+    "shopOrder": [
+      "queens-home-therapy",
+      "today-night-therapy",
+      "juju-therapy"
+    ],
     "feature": "인천 주요 도심과 신도시 전역에서 이용 가능한 제휴 3개 업체의 코스·연락처를 안내합니다.",
     "intro": "구월동·부평·주안 도심 상권부터 송도·청라·연수 신도시까지 아우르는 인천은 권역이 넓은 만큼 위치별 가능 시간을 먼저 확인하는 것이 핵심입니다. 오늘밤테라피·주주테라피·퀸즈홈테라피 3곳의 전체 코스표를 비교해 원하는 관리를 빠르게 찾아보세요.",
     "recommendedCourse": "VIP 감성힐링코스 / 힐링스웨디시 (120분)",

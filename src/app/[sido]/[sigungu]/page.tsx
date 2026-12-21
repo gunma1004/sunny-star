@@ -29,9 +29,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: `${region.sidoName} ${region.name}(${region.subAreas.join(", ")}) 마사지·홈테라피 안내. ${region.feature}`,
     alternates: { canonical: url },
     openGraph: {
-      title: region.title,
+      title: `${region.title} | Sunny Star`,
       description: region.feature,
       url,
+      images: ["/og-image.png"],
     },
   };
 }
@@ -146,17 +147,17 @@ export default async function RegionPage({ params }: Props) {
             </div>
           </section>
 
-          <section className="mt-10 space-y-8">
-            <h2 className="text-xl font-bold text-slate-900">
-              {region.name} 이용 가능 제휴 업체 및 코스 요금표
+          <section className="mt-10">
+            <h2 className="mb-4 text-xl font-bold text-slate-900">
+              {region.name} 이용 가능 제휴 업체
             </h2>
 
-            {orderedShops.map((shop) => (
-              <div
-                key={shop.slug}
-                className="rounded-xl border border-slate-200 bg-white p-5"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {orderedShops.map((shop) => (
+                <div
+                  key={shop.slug}
+                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5"
+                >
                   <div>
                     <h3 className="text-lg font-bold text-slate-900">
                       <Link
@@ -166,60 +167,37 @@ export default async function RegionPage({ params }: Props) {
                         {shop.name}
                       </Link>
                     </h3>
-                    <p className="text-xs text-slate-500">
-                      {region.sidoName} {region.name} 전 지역 문의 가능
+                    <p className="mt-1 text-xs text-slate-500">
+                      총 {shop.courses.length}개 코스 운영
                     </p>
-                  </div>
-                  <a
-                    href={shop.telHref}
-                    className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-bold text-white hover:bg-amber-600"
-                  >
-                    {shop.phone}
-                  </a>
-                </div>
-
-                <div className="mt-4 overflow-x-auto">
-                  <table className="w-full border-collapse text-left text-sm">
-                    <thead>
-                      <tr className="border-b border-slate-200 bg-slate-50 text-slate-700">
-                        <th className="px-3 py-2 font-semibold">코스명</th>
-                        <th className="px-3 py-2 font-semibold">시간 및 요금</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {shop.courses.map((course) => (
-                        <tr
-                          key={course.title}
-                          className="border-b border-slate-100 last:border-0"
-                        >
-                          <td className="px-3 py-2.5 font-medium text-slate-900">
-                            {course.title}
-                            {course.recommended && (
-                              <span className="ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-bold text-amber-700">
-                                추천
-                              </span>
-                            )}
-                            {"note" in course && course.note && (
-                              <div className="text-xs font-normal text-slate-500">
-                                {course.note}
-                              </div>
-                            )}
-                          </td>
-                          <td className="px-3 py-2.5 text-slate-700">
-                            {course.options
-                              .map(
-                                (opt) =>
-                                  `${opt.duration} ${opt.price.toLocaleString()}원`
-                              )
-                              .join(" / ")}
-                          </td>
-                        </tr>
+                    <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
+                      {shop.courses.slice(0, 3).map((course) => (
+                        <li key={course.title}>
+                          {course.title} (
+                          {course.options[0].duration}{" "}
+                          {course.options[0].price.toLocaleString()}원~)
+                        </li>
                       ))}
-                    </tbody>
-                  </table>
+                    </ul>
+                  </div>
+
+                  <div className="mt-5 flex flex-col gap-2">
+                    <a
+                      href={shop.telHref}
+                      className="rounded-lg bg-amber-500 px-4 py-2.5 text-center text-sm font-bold text-white hover:bg-amber-600"
+                    >
+                      전화 문의 {shop.phone}
+                    </a>
+                    <Link
+                      href={`/shop/${shop.slug}/`}
+                      className="rounded-lg border border-slate-300 px-4 py-2 text-center text-sm text-slate-700 hover:bg-slate-50"
+                    >
+                      전체 요금표 보기
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </section>
 
           <section className="mt-12">
