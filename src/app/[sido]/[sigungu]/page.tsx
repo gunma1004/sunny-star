@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `https://sunny-star.co.kr/${region.sido}/${region.sigungu}/`;
   return {
     title: region.title,
-    description: `${region.sidoName} ${region.name}(${region.subAreas.join(", ")}) 지역 마사지·홈테라피 제휴 업체 코스 및 요금표 안내. ${region.feature}`,
+    description: `${region.sidoName} ${region.name}(${region.subAreas.join(", ")}) 마사지·홈테라피 안내. ${region.feature}`,
     alternates: { canonical: url },
     openGraph: {
       title: region.title,
@@ -40,6 +40,10 @@ export default async function RegionPage({ params }: Props) {
   const { sido, sigungu } = await params;
   const region = regions.find((r) => r.sido === sido && r.sigungu === sigungu);
   if (!region) notFound();
+
+  const orderedShops = region.shopOrder
+    .map((slug) => shops.find((s) => s.slug === slug))
+    .filter((s): s is (typeof shops)[number] => Boolean(s));
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -60,9 +64,23 @@ export default async function RegionPage({ params }: Props) {
     ],
   };
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: region.faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+
   return (
     <>
       <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={faqSchema} />
 
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
@@ -77,8 +95,10 @@ export default async function RegionPage({ params }: Props) {
 
       <main className="mx-auto max-w-5xl px-4 py-8">
         <nav aria-label="현재 위치" className="mb-4 text-xs text-slate-500">
-          <Link href="/" className="hover:underline">홈</Link> &gt;{" "}
-          <span>{region.sidoName}</span> &gt;{" "}
+          <Link href="/" className="hover:underline">
+            홈
+          </Link>{" "}
+          &gt; <span>{region.sidoName}</span> &gt;{" "}
           <strong className="text-slate-800">{region.name}</strong>
         </nav>
 
@@ -87,7 +107,7 @@ export default async function RegionPage({ params }: Props) {
             {region.sidoName} {region.name} 마사지·홈테라피 안내
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-slate-700 md:text-base">
-            {region.feature}
+            {region.intro}
           </p>
 
           <div className="mt-4 flex flex-wrap gap-2">
@@ -101,12 +121,37 @@ export default async function RegionPage({ params }: Props) {
             ))}
           </div>
 
+          <section className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="rounded-xl border border-amber-200 bg-amber-50 p-5">
+              <h2 className="text-sm font-bold text-amber-800">
+                {region.name} 추천 코스
+              </h2>
+              <p className="mt-1.5 text-lg font-bold text-slate-900">
+                {region.recommendedCourse}
+              </p>
+              <p className="mt-2 text-sm text-slate-700">
+                {region.recommendedReason}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-white p-5">
+              <h2 className="text-sm font-bold text-slate-900">
+                {region.name} 이용 체크 포인트
+              </h2>
+              <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm text-slate-700">
+                {region.tips.map((tip) => (
+                  <li key={tip}>{tip}</li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
           <section className="mt-10 space-y-8">
             <h2 className="text-xl font-bold text-slate-900">
               {region.name} 이용 가능 제휴 업체 및 코스 요금표
             </h2>
 
-            {shops.map((shop) => (
+            {orderedShops.map((shop) => (
               <div
                 key={shop.slug}
                 className="rounded-xl border border-slate-200 bg-white p-5"
@@ -175,6 +220,27 @@ export default async function RegionPage({ params }: Props) {
                 </div>
               </div>
             ))}
+          </section>
+
+          <section className="mt-12">
+            <h2 className="mb-4 text-xl font-bold text-slate-900">
+              {region.name} 자주 묻는 질문
+            </h2>
+            <div className="space-y-3">
+              {region.faq.map((item) => (
+                <div
+                  key={item.q}
+                  className="rounded-xl border border-slate-200 bg-white p-5"
+                >
+                  <h3 className="text-sm font-bold text-slate-900 md:text-base">
+                    Q. {item.q}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-700">
+                    {item.a}
+                  </p>
+                </div>
+              ))}
+            </div>
           </section>
         </article>
       </main>
