@@ -9,6 +9,17 @@ type Props = {
   params: Promise<{ sido: string; sigungu: string }>;
 };
 
+const NEARBY_REGIONS: Record<string, string[]> = {
+  "seoul/gangnam": ["seoul/gangseo", "gyeonggi/suwon"],
+  "seoul/gangseo": ["seoul/gangnam", "gyeonggi/gimpo", "gyeonggi/goyang"],
+  "gyeonggi/suwon": ["gyeonggi/pyeongtaek", "gyeonggi/ansan"],
+  "gyeonggi/pyeongtaek": ["gyeonggi/suwon", "gyeonggi/ansan"],
+  "gyeonggi/gimpo": ["gyeonggi/goyang", "incheon/all", "seoul/gangseo"],
+  "gyeonggi/goyang": ["gyeonggi/gimpo", "seoul/gangseo"],
+  "gyeonggi/ansan": ["gyeonggi/suwon", "incheon/all"],
+  "incheon/all": ["gyeonggi/gimpo", "gyeonggi/ansan", "seoul/gangseo"],
+};
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -45,6 +56,11 @@ export default async function RegionPage({ params }: Props) {
   const orderedShops = region.shopOrder
     .map((slug) => shops.find((s) => s.slug === slug))
     .filter((s): s is (typeof shops)[number] => Boolean(s));
+
+  const nearbyKeys = NEARBY_REGIONS[`${region.sido}/${region.sigungu}`] ?? [];
+  const nearbyList = nearbyKeys
+    .map((key) => regions.find((r) => `${r.sido}/${r.sigungu}` === key))
+    .filter((r): r is (typeof regions)[number] => Boolean(r));
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -88,9 +104,14 @@ export default async function RegionPage({ params }: Props) {
           <Link href="/" className="text-xl font-bold text-slate-900">
             Sunny Star
           </Link>
-          <Link href="/" className="text-sm text-slate-600 hover:text-slate-900">
-            전체 지역 보기
-          </Link>
+          <div className="flex items-center gap-4 text-sm text-slate-600">
+            <Link href="/guide/" className="hover:text-slate-900">
+              이용 가이드
+            </Link>
+            <Link href="/" className="hover:text-slate-900">
+              전체 지역 보기
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -228,6 +249,29 @@ export default async function RegionPage({ params }: Props) {
                   </p>
                 </div>
               ))}
+            </div>
+          </section>
+
+          <section className="mt-10 rounded-xl border border-slate-200 bg-white p-5">
+            <h2 className="text-sm font-bold text-slate-900">
+              인접 지역 및 이용 가이드
+            </h2>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {nearbyList.map((target) => (
+                <Link
+                  key={`${target.sido}/${target.sigungu}`}
+                  href={`/${target.sido}/${target.sigungu}/`}
+                  className="rounded-full border border-slate-300 px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:border-amber-500 hover:text-amber-700"
+                >
+                  {target.sidoName} {target.name}
+                </Link>
+              ))}
+              <Link
+                href="/guide/"
+                className="rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-slate-700"
+              >
+                테라피 이용 가이드 보기
+              </Link>
             </div>
           </section>
         </article>
