@@ -1,0 +1,192 @@
+[
+  {
+    "slug": "today-night-therapy",
+    "name": "오늘밤테라피",
+    "phone": "0507-1280-3199",
+    "telHref": "tel:050712803199",
+    "courses": [
+      {
+        "title": "타이코스",
+        "icon": "🔮",
+        "recommended": false,
+        "options": [
+          { "duration": "60분", "price": 60000 },
+          { "duration": "90분", "price": 80000 },
+          { "duration": "120분", "price": 100000 }
+        ]
+      },
+      {
+        "title": "전신아로마",
+        "icon": "🔮",
+        "recommended": false,
+        "options": [
+          { "duration": "60분", "price": 70000 },
+          { "duration": "90분", "price": 90000 },
+          { "duration": "120분", "price": 110000 }
+        ]
+      },
+      {
+        "title": "VIP 감성힐링코스",
+        "icon": "🔮",
+        "recommended": true,
+        "options": [
+          { "duration": "60분", "price": 90000 },
+          { "duration": "90분", "price": 110000 },
+          { "duration": "120분", "price": 130000 }
+        ]
+      },
+      {
+        "title": "VIP 스페셜코스",
+        "icon": "🔮",
+        "recommended": true,
+        "options": [
+          { "duration": "60분", "price": 100000 },
+          { "duration": "90분", "price": 120000 },
+          { "duration": "120분", "price": 140000 }
+        ]
+      },
+      {
+        "title": "VIP 프리미엄 코스",
+        "icon": "🔮",
+        "recommended": false,
+        "note": "타이&아로마&풋코스",
+        "options": [
+          { "duration": "150분", "price": 160000 }
+        ]
+      },
+      {
+        "title": "한국인스웨디시",
+        "icon": "🔮",
+        "recommended": false,
+        "options": [
+          { "duration": "60분", "price": 140000 },
+          { "duration": "90분", "price": 180000 }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "juju-therapy",
+    "name": "주주테라피",
+    "phone": "0507-1280-3197",
+    "telHref": "tel:050712803197",
+    "subtitle": "다양한 관리코스",
+    "courses": [
+      {
+        "title": "타이코스",
+        "icon": "🍌",
+        "recommended": false,
+        "options": [
+          { "duration": "60분", "price": 60000 },
+          { "duration": "90분", "price": 80000 },
+          { "duration": "120분", "price": 100000 }
+        ]
+      },
+      {
+        "title": "전신아로마",
+        "icon": "🍌",
+        "recommended": false,
+        "options": [
+          { "duration": "60분", "price": 70000 },
+          { "duration": "90분", "price": 90000 },
+          { "duration": "120분", "price": 110000 }
+        ]
+      },
+      {
+        "title": "VIP 감성힐링코스",
+        "icon": "🍌",
+        "recommended": true,
+        "options": [
+          { "duration": "60분", "price": 90000 },
+          { "duration": "90분", "price": 110000 },
+          { "duration": "120분", "price": 130000 }
+        ]
+      },
+      {
+        "title": "VIP 스페셜코스",
+        "icon": "🍌",
+        "recommended": true,
+        "options": [
+          { "duration": "60분", "price": 100000 },
+          { "duration": "90분", "price": 120000 },
+          { "duration": "120분", "price": 140000 }
+        ]
+      },
+      {
+        "title": "VIP 프리미엄 코스",
+        "icon": "🍌",
+        "recommended": false,
+        "note": "타이&아로마&풋코스",
+        "options": [
+          { "duration": "150분", "price": 160000 }
+        ]
+      },
+      {
+        "title": "한국인스웨디시",
+        "icon": "🍌",
+        "recommended": false,
+        "options": [
+          { "duration": "60분", "price": 140000 },
+          { "duration": "90분", "price": 180000 }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "queens-home-therapy",
+    "name": "퀸즈홈테라피",
+    "phone": "0507-1280-3296",
+    "telHref": "tel:050712803296",
+    "courses": [
+      {
+        "title": "건식 힐링 코스",
+        "icon": "✨",
+        "recommended": false,
+        "options": [
+          { "duration": "60분", "price": 60000 },
+          { "duration": "90분", "price": 80000 },
+          { "duration": "120분", "price": 100000 }
+        ]
+      },
+      {
+        "title": "아로마 힐링 코스",
+        "icon": "✨",
+        "recommended": false,
+        "options": [
+          { "duration": "60분", "price": 70000 },
+          { "duration": "90분", "price": 80000 },
+          { "duration": "120분", "price": 100000 }
+        ]
+      },
+      {
+        "title": "힐링스웨디시 코스",
+        "icon": "✨",
+        "recommended": false,
+        "options": [
+          { "duration": "60분", "price": 80000 },
+          { "duration": "90분", "price": 100000 },
+          { "duration": "120분", "price": 120000 }
+        ]
+      },
+      {
+        "title": "VIP스페셜코스",
+        "icon": "✨",
+        "recommended": false,
+        "options": [
+          { "duration": "60분", "price": 100000 },
+          { "duration": "90분", "price": 120000 },
+          { "duration": "120분", "price": 150000 }
+        ]
+      },
+      {
+        "title": "한국 관리사 코스",
+        "icon": "✨",
+        "recommended": false,
+        "options": [
+          { "duration": "60분", "price": 150000 },
+          { "duration": "90분", "price": 180000 }
+        ]
+      }
+    ]
+  }
+]
