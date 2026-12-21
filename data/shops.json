@@ -4,6 +4,20 @@
     "name": "오늘밤테라피",
     "phone": "0507-1280-3199",
     "telHref": "tel:050712803199",
+    "phonesBySido": {
+      "seoul": {
+        "phone": "0507-1280-3199",
+        "telHref": "tel:050712803199"
+      },
+      "gyeonggi": {
+        "phone": "0507-1280-3223",
+        "telHref": "tel:050712803223"
+      },
+      "incheon": {
+        "phone": "0507-1280-3199",
+        "telHref": "tel:050712803199"
+      }
+    },
     "courses": [
       {
         "title": "타이코스",
@@ -70,6 +84,20 @@
     "name": "주주테라피",
     "phone": "0507-1280-3197",
     "telHref": "tel:050712803197",
+    "phonesBySido": {
+      "seoul": {
+        "phone": "0507-1280-3197",
+        "telHref": "tel:050712803197"
+      },
+      "gyeonggi": {
+        "phone": "0507-1280-3193",
+        "telHref": "tel:050712803193"
+      },
+      "incheon": {
+        "phone": "0507-1280-3197",
+        "telHref": "tel:050712803197"
+      }
+    },
     "subtitle": "다양한 관리코스",
     "courses": [
       {
@@ -137,6 +165,20 @@
     "name": "퀸즈홈테라피",
     "phone": "0507-1280-3296",
     "telHref": "tel:050712803296",
+    "phonesBySido": {
+      "seoul": {
+        "phone": "0507-1280-3296",
+        "telHref": "tel:050712803296"
+      },
+      "gyeonggi": {
+        "phone": "0507-1280-3334",
+        "telHref": "tel:050712803334"
+      },
+      "incheon": {
+        "phone": "0507-1280-3296",
+        "telHref": "tel:050712803296"
+      }
+    },
     "courses": [
       {
         "title": "건식 힐링 코스",

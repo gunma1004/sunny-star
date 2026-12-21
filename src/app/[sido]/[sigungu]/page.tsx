@@ -153,50 +153,60 @@ export default async function RegionPage({ params }: Props) {
             </h2>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-              {orderedShops.map((shop) => (
-                <div
-                  key={shop.slug}
-                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5"
-                >
-                  <div>
-                    <h3 className="text-lg font-bold text-slate-900">
+              {orderedShops.map((shop) => {
+                const contact =
+                  shop.phonesBySido?.[
+                    region.sido as keyof typeof shop.phonesBySido
+                  ] ?? {
+                    phone: shop.phone,
+                    telHref: shop.telHref,
+                  };
+
+                return (
+                  <div
+                    key={shop.slug}
+                    className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5"
+                  >
+                    <div>
+                      <h3 className="text-lg font-bold text-slate-900">
+                        <Link
+                          href={`/shop/${shop.slug}/`}
+                          className="hover:text-amber-600"
+                        >
+                          {shop.name}
+                        </Link>
+                      </h3>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {region.sidoName} {region.name} 상담 · 총{" "}
+                        {shop.courses.length}개 코스
+                      </p>
+                      <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
+                        {shop.courses.slice(0, 3).map((course) => (
+                          <li key={course.title}>
+                            {course.title} ({course.options[0].duration}{" "}
+                            {course.options[0].price.toLocaleString()}원~)
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-5 flex flex-col gap-2">
+                      <a
+                        href={contact.telHref}
+                        className="rounded-lg bg-amber-500 px-4 py-2.5 text-center text-sm font-bold text-white hover:bg-amber-600"
+                      >
+                        전화 문의 {contact.phone}
+                      </a>
                       <Link
                         href={`/shop/${shop.slug}/`}
-                        className="hover:text-amber-600"
+                        className="rounded-lg border border-slate-300 px-4 py-2 text-center text-sm text-slate-700 hover:bg-slate-50"
                       >
-                        {shop.name}
+                        전체 요금표 보기
                       </Link>
-                    </h3>
-                    <p className="mt-1 text-xs text-slate-500">
-                      총 {shop.courses.length}개 코스 운영
-                    </p>
-                    <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
-                      {shop.courses.slice(0, 3).map((course) => (
-                        <li key={course.title}>
-                          {course.title} (
-                          {course.options[0].duration}{" "}
-                          {course.options[0].price.toLocaleString()}원~)
-                        </li>
-                      ))}
-                    </ul>
+                    </div>
                   </div>
-
-                  <div className="mt-5 flex flex-col gap-2">
-                    <a
-                      href={shop.telHref}
-                      className="rounded-lg bg-amber-500 px-4 py-2.5 text-center text-sm font-bold text-white hover:bg-amber-600"
-                    >
-                      전화 문의 {shop.phone}
-                    </a>
-                    <Link
-                      href={`/shop/${shop.slug}/`}
-                      className="rounded-lg border border-slate-300 px-4 py-2 text-center text-sm text-slate-700 hover:bg-slate-50"
-                    >
-                      전체 요금표 보기
-                    </Link>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </section>
 
