@@ -9,6 +9,13 @@ type Props = {
   params: Promise<{ sido: string; sigungu: string }>;
 };
 
+type LocalPlace = {
+  name: string;
+  category: string;
+  area: string;
+  hours: string;
+};
+
 const NEARBY_REGIONS: Record<string, string[]> = {
   "seoul/gangnam": ["seoul/gangseo", "gyeonggi/suwon"],
   "seoul/gangseo": ["seoul/gangnam", "gyeonggi/gimpo", "gyeonggi/goyang"],
@@ -61,6 +68,12 @@ export default async function RegionPage({ params }: Props) {
   const nearbyList = nearbyKeys
     .map((key) => regions.find((r) => `${r.sido}/${r.sigungu}` === key))
     .filter((r): r is (typeof regions)[number] => Boolean(r));
+
+  const localPlaces = Array.isArray(
+    (region as { localPlaces?: LocalPlace[] }).localPlaces
+  )
+    ? ((region as { localPlaces?: LocalPlace[] }).localPlaces ?? [])
+    : [];
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -230,35 +243,38 @@ export default async function RegionPage({ params }: Props) {
               })}
             </div>
           </section>
-{Array.isArray((region as { localPlaces?: { name: string; category: string; area: string; hours: string }[] }).localPlaces) &&
-  (region as { localPlaces: { name: string; category: string; area: string; hours: string }[] }).localPlaces.length > 0 && (
-    <section className="mt-10">
-      <h2 className="mb-3 text-xl font-bold text-slate-900">
-        {region.name} 지역 내 참고 업체 안내
-      </h2>
-      <p className="mb-4 text-xs text-slate-500">
-        네이버 플레이스 공개 정보 기준 참고용 목록이며, 전화번호는 제외하고 정리했습니다.
-      </p>
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        {(region as { localPlaces: { name: string; category: string; area: string; hours: string }[] }).localPlaces.map((place) => (
-          <div
-            key={`${place.name}-${place.area}`}
-            className="rounded-xl border border-slate-200 bg-white p-4"
-          >
-            <div className="flex items-start justify-between gap-2">
-              <h3 className="text-sm font-bold text-slate-900">{place.name}</h3>
-              <span className="shrink-0 rounded bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">
-                {place.category}
-              </span>
-            </div>
-            <p className="mt-1.5 text-xs text-slate-600">
-              {place.area} · {place.hours}
-            </p>
-          </div>
-        ))}
-      </div>
-    </section>
-  )}
+
+          {localPlaces.length > 0 && (
+            <section className="mt-12">
+              <h2 className="mb-2 text-xl font-bold text-slate-900">
+                {region.name} 지역 내 참고 업체 안내
+              </h2>
+              <p className="mb-4 text-xs text-slate-500">
+                네이버 플레이스 공개 정보 기준 참고용 목록이며, 전화번호는 제외하고 정리했습니다.
+              </p>
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                {localPlaces.map((place) => (
+                  <div
+                    key={`${place.name}-${place.area}`}
+                    className="rounded-xl border border-slate-200 bg-white p-4"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="text-sm font-bold text-slate-900">
+                        {place.name}
+                      </h3>
+                      <span className="shrink-0 rounded bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">
+                        {place.category}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-xs text-slate-600">
+                      {place.area} · {place.hours}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           <section className="mt-12">
             <h2 className="mb-4 text-xl font-bold text-slate-900">
               {region.name} 자주 묻는 질문
@@ -304,6 +320,10 @@ export default async function RegionPage({ params }: Props) {
           </section>
         </article>
       </main>
+
+      <footer className="mt-10 border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+        <p>© 2026 Sunny Star (sunny-star.co.kr)</p>
+      </footer>
     </>
   );
 }
