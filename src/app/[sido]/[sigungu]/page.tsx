@@ -230,7 +230,35 @@ export default async function RegionPage({ params }: Props) {
               })}
             </div>
           </section>
-
+{Array.isArray((region as { localPlaces?: { name: string; category: string; area: string; hours: string }[] }).localPlaces) &&
+  (region as { localPlaces: { name: string; category: string; area: string; hours: string }[] }).localPlaces.length > 0 && (
+    <section className="mt-10">
+      <h2 className="mb-3 text-xl font-bold text-slate-900">
+        {region.name} 지역 내 참고 업체 안내
+      </h2>
+      <p className="mb-4 text-xs text-slate-500">
+        네이버 플레이스 공개 정보 기준 참고용 목록이며, 전화번호는 제외하고 정리했습니다.
+      </p>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        {(region as { localPlaces: { name: string; category: string; area: string; hours: string }[] }).localPlaces.map((place) => (
+          <div
+            key={`${place.name}-${place.area}`}
+            className="rounded-xl border border-slate-200 bg-white p-4"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <h3 className="text-sm font-bold text-slate-900">{place.name}</h3>
+              <span className="shrink-0 rounded bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">
+                {place.category}
+              </span>
+            </div>
+            <p className="mt-1.5 text-xs text-slate-600">
+              {place.area} · {place.hours}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
           <section className="mt-12">
             <h2 className="mb-4 text-xl font-bold text-slate-900">
               {region.name} 자주 묻는 질문
