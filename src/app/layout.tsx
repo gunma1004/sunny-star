@@ -33,8 +33,11 @@ export const metadata: Metadata = {
       },
     ],
   },
+  verification: {
+    google: "97_i9zGj0iuwUxRA4kglNwSg8esAZgvABBq_6S8m0hI",
+  },
   other: {
-    "naver-site-verification": "여기에_네이버_서치어드바이저_인증코드_입력",
+    "naver-site-verification": "6b24b3d4383e2642425cc5766f89db194effda4b",
   },
 };
 
