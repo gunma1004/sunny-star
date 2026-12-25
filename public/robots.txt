@@ -1,11 +1,4 @@
-import type { NextConfig } from "next";
+User-agent: *
+Allow: /
 
-const nextConfig: NextConfig = {
-  output: "export",
-  trailingSlash: true,
-  images: {
-    unoptimized: true,
-  },
-};
-
-export default nextConfig;
+Sitemap: https://sunny-star.co.kr/sitemap.xml
